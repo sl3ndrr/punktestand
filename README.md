@@ -33,11 +33,11 @@ Die Auswertung nach **Neue Runde** nutzt ab 700 Pixeln die volle Browserbreite u
 
 Der GitHub-Actions-Workflow prüft Bedienung, Speicherung, fehlerhafte Daten, Tastaturfokus sowie Spielansicht und Auswertung in jeweils 63 Layout-Kombinationen einschließlich 820×1180, 834×1194, der jeweiligen Querformate und 1280×800. Auch die Diagrammanpassung bei geöffneter Auswertung wird geprüft. Screenshots und Messwerte liegen nach einem erfolgreichen Lauf im Actions-Artefakt `tablet-pruefung`. Die tatsächlich angezeigte Bildschirmtastatur muss ergänzend auf iOS/Android geprüft werden.
 
-Lokal mit Node.js 24:
+Lokal mit Node.js 26 LTS:
 
 ```sh
-npm install --no-save --ignore-scripts playwright@1.62.1
-npx playwright install chromium
+npm install --no-save --ignore-scripts playwright@1.66.0
+npx playwright install --only-shell chromium
 node tests/browser.cjs
 ```
 
