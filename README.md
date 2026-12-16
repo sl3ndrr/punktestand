@@ -15,7 +15,7 @@ Danach veröffentlicht GitHub Änderungen auf `main` automatisch. Die vorgesehen
 
 ## Bedienung
 
-- Spieler direkt umbenennen, mit **+ / −** zählen oder einen eigenen Betrag anwenden.
+- Spieler direkt umbenennen und mit **+ / −** um jeweils 1 zählen; steht ein Betrag im Feld zwischen den Tasten, wenden **+ / −** diesen Wert an und leeren das Feld danach wieder.
 - Zahlenfelder öffnen auf Smartphones und Tablets den Ziffernblock; der Betrag besteht aus Ziffern, das Vorzeichen wird über **+ / −** gewählt.
 - **Zurück** nimmt die letzte Punkteänderung bzw. das Hinzufügen/Entfernen eines Spielers zurück.
 - **Neue Runde** zeigt Ergebnis und Punkteverlauf; erst **Neue Runde starten** setzt Punkte zurück.

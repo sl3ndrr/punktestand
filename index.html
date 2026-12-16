@@ -259,12 +259,17 @@ svg.ico{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-wi
 
 .main{
   position:relative;
-  display:flex;align-items:center;justify-content:space-between;
-  gap:8px;flex:1;min-height:118px;
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr) auto;
+  grid-template-rows:minmax(0,1fr) auto;
+  align-items:center;
+  gap:6px 10px;
+  flex:1;
+  min-height:118px;
 }
 .round{
-  width:clamp(54px,15vw,74px);
-  height:clamp(54px,15vw,74px);
+  width:clamp(54px,15vw,72px);
+  height:clamp(54px,15vw,72px);
   border-radius:50%;
   font-size:1.9rem;font-weight:500;
   padding:0;flex:none;line-height:1;
@@ -272,7 +277,9 @@ svg.ico{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-wi
   border:1px solid var(--line);
   box-shadow:0 2px 6px rgba(0,0,0,.06),inset 0 1px 0 rgba(255,255,255,.35);
 }
+.round[data-d="-1"]{grid-column:1;grid-row:1 / 3}
 .round[data-d="1"]{
+  grid-column:3;grid-row:1 / 3;
   background:color-mix(in srgb,var(--c) 15%,var(--btn));
   border-color:color-mix(in srgb,var(--c) 32%,var(--line));
   color:color-mix(in srgb,var(--c) 68%,var(--text));
@@ -282,13 +289,37 @@ svg.ico{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-wi
   border-color:color-mix(in srgb,var(--c) 50%,var(--line));
 }
 .score{
-  font-size:clamp(1rem,calc(68cqi / var(--digits,3)),7.5rem);
+  grid-column:2;grid-row:1;
+  align-self:center;
+  font-size:clamp(1rem,calc(58cqi / var(--digits,3)),7.5rem);
   font-weight:800;
   font-variant-numeric:tabular-nums;
   letter-spacing:-.045em;
   text-align:center;line-height:1;
   min-width:0;overflow:hidden;text-overflow:clip;
 }
+.amt{
+  grid-column:2;grid-row:2;
+  justify-self:center;
+  width:min(100%,144px);
+  height:44px;
+  background:var(--card-sub);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:0 10px;
+  font-size:1.05rem;font-weight:700;
+  text-align:center;font-variant-numeric:tabular-nums;
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.04);
+  transition:background-color .15s,border-color .15s,box-shadow .15s;
+}
+.amt:hover{border-color:color-mix(in srgb,var(--c) 35%,var(--line))}
+.amt:focus{
+  outline:none;
+  background:var(--card);
+  border-color:var(--c);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 18%,transparent);
+}
+.amt::placeholder{color:var(--muted);font-weight:550;font-size:.94rem}
 .delta{
   position:absolute;left:50%;top:4px;
   transform:translateX(-50%);
@@ -302,35 +333,6 @@ svg.ico{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-wi
 }
 .delta.neg{
   background:var(--btn);color:var(--muted);border-color:var(--line);
-}
-
-.custom{
-  display:flex;gap:5px;
-  background:var(--card-sub);
-  border:1px solid var(--line);
-  border-radius:16px;
-  padding:4px;
-}
-.custom input{
-  flex:1;min-width:0;
-  background:transparent;border:0;border-radius:11px;
-  padding:0 10px;height:44px;
-  font-size:1.05rem;font-weight:650;
-  text-align:center;font-variant-numeric:tabular-nums;
-}
-.custom input:focus{outline:none;background:var(--card)}
-.custom input::placeholder{color:var(--muted);font-weight:500}
-.custom button{
-  width:52px;height:44px;
-  font-size:1.3rem;font-weight:600;
-  padding:0;border-radius:12px;
-}
-.custom button[data-s="1"]{
-  background:color-mix(in srgb,var(--c) 16%,var(--btn));
-  color:color-mix(in srgb,var(--c) 68%,var(--text));
-}
-.custom button[data-s="1"]:hover{
-  background:color-mix(in srgb,var(--c) 26%,var(--btn));
 }
 
 .add{
@@ -356,11 +358,12 @@ svg.ico{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-wi
   .card{padding:13px 14px 12px;gap:8px}
   .main{
     container-type:size;
-    --step-size:clamp(54px,min(22cqi,28cqh),98px);
+    --step-size:clamp(54px,min(22cqi,32cqh),94px);
     display:grid;
-    grid-template-columns:1fr 1fr;
+    grid-template-columns:auto minmax(64px,1fr) auto;
     grid-template-rows:minmax(0,1fr) auto;
-    gap:8px;
+    align-items:center;
+    gap:8px 10px;
     min-height:132px;
   }
   .score{
@@ -369,8 +372,14 @@ svg.ico{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-wi
   }
   .delta{top:2px}
   .round{grid-row:2;width:var(--step-size);height:auto;aspect-ratio:1;font-size:clamp(1.8rem,8.5cqi,2.8rem)}
-  .round[data-d="1"],.round:last-of-type{justify-self:end}
-  .custom button{width:clamp(46px,18cqi,66px);flex:none}
+  .round[data-d="-1"]{grid-column:1;grid-row:2;justify-self:start}
+  .amt{
+    grid-column:2;grid-row:2;
+    width:100%;max-width:168px;
+    height:clamp(46px,calc(var(--step-size) * .72),56px);
+    font-size:1.1rem;
+  }
+  .round[data-d="1"]{grid-column:3;grid-row:2;justify-self:end}
   .name{font-size:1rem}
 }
 @media (min-width:1000px){
@@ -665,15 +674,11 @@ function render(){
         ${S.players.length > 2 ? `<button class="del" data-a="del" aria-label="${esc(p.name)} entfernen">\u00d7</button>` : ''}
       </div>
       <div class="main">
-        <button class="round" data-a="step" data-d="-1" aria-label="Minus 1">\u2212</button>
+        <button class="round" data-a="step" data-d="-1" aria-label="Abziehen">\u2212</button>
         <div class="score" style="--digits:${Math.max(3,fmt(p.score).length)}" aria-live="polite">${fmt(p.score)}</div>
         ${deltaHtml}
-        <button class="round" data-a="step" data-d="1" aria-label="Plus 1">+</button>
-      </div>
-      <div class="custom">
-        <button data-a="apply" data-s="-1" aria-label="Wert abziehen">\u2212</button>
-        <input type="text" inputmode="numeric" pattern="[0-9]*" enterkeyhint="done" autocomplete="off" placeholder="Wert" value="${esc(p.amt)}" data-f="amt" aria-label="Wert zum Addieren oder Abziehen">
-        <button data-a="apply" data-s="1" aria-label="Wert addieren">+</button>
+        <input class="amt" type="text" inputmode="numeric" pattern="[0-9]*" enterkeyhint="done" autocomplete="off" placeholder="Wert" value="${esc(p.amt)}" data-f="amt" aria-label="Wert zum Addieren oder Abziehen, leer für 1">
+        <button class="round" data-a="step" data-d="1" aria-label="Addieren">+</button>
       </div>
     </section>`;
   }).join('');
@@ -702,10 +707,11 @@ function render(){
   animate();
 }
 
-function apply(p, sign){
-  if (!p.amt.trim()) return;
-  const v = Math.abs(Number(p.amt));
-  if (!/^\d+$/.test(p.amt.trim()) || !Number.isSafeInteger(v)) { notice('Bitte eine ganze Zahl eingeben.'); return; }
+function step(p, sign){
+  const raw = p.amt.trim();
+  if (!raw) { change(p, sign); return; }
+  const v = Math.abs(Number(raw));
+  if (!/^\d+$/.test(raw) || !Number.isSafeInteger(v)) { notice('Bitte eine ganze Zahl eingeben.'); return; }
   if (v === 0) return;
   if (!Number.isSafeInteger(p.score + sign * v)) { notice('Diese Punktzahl ist zu groß. Bitte einen kleineren Wert eingeben.'); return; }
   p.amt = '';
@@ -717,8 +723,7 @@ document.addEventListener('click', e => {
   const a = b.dataset.a;
   const card = b.closest('.card');
   const p = card ? S.players.find(x => x.id === card.dataset.id) : null;
-  if (a === 'step' && p) change(p, +b.dataset.d);
-  else if (a === 'apply' && p) apply(p, +b.dataset.s);
+  if (a === 'step' && p) step(p, +b.dataset.d);
   else if (a === 'del' && p) {
     if (S.players.length <= 2) return;
     hist.push({ t: 'd', p: { ...p }, i: S.players.indexOf(p) });
@@ -759,7 +764,7 @@ document.addEventListener('change', e => {
 document.addEventListener('keydown', e => {
   if (e.key === 'Enter' && e.target.dataset.f === 'amt') {
     const p = S.players.find(x => x.id === e.target.closest('.card').dataset.id);
-    if (p) apply(p, 1);
+    if (p) step(p, 1);
   }
 });
 
