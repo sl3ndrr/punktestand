@@ -27,21 +27,37 @@ const fixture = count => ({mode:'low', players:Array.from({length:count}, (_,i) 
     assert.equal(await page.getByPlaceholder('Wert').first().getAttribute('pattern'),'[0-9]*');
     const first = () => page.locator('.card').first();
     const score = () => first().locator('.score').innerText();
-    await first().getByRole('button',{name:'Plus 1',exact:true}).click();
+    const amount = () => first().getByPlaceholder('Wert');
+    await amount().press('Enter');
+    assert.equal(await score(),'0');
+    await first().getByRole('button',{name:'Addieren',exact:true}).click();
     assert.equal(await score(),'1');
     await page.keyboard.press('Enter'); // Focus must survive the re-render.
     assert.equal(await score(),'2');
-    await first().getByPlaceholder('Wert').fill('25');
-    await first().getByPlaceholder('Wert').press('Enter');
-    assert.equal(await score(),'27');
+    await first().getByRole('button',{name:'Abziehen',exact:true}).click();
+    assert.equal(await score(),'1');
+    await amount().fill('25');
+    await amount().press('Enter');
+    assert.equal(await score(),'26');
+    assert.equal(await amount().inputValue(),'');
+    await page.keyboard.press('Enter');
+    assert.equal(await score(),'26');
+    await first().getByPlaceholder('Wert').fill('10');
+    await first().getByRole('button',{name:'Abziehen',exact:true}).click();
+    assert.equal(await score(),'16');
+    assert.equal(await first().getByPlaceholder('Wert').inputValue(),'');
     await page.getByRole('button',{name:'Zurück',exact:true}).click();
+    assert.equal(await score(),'26');
+    await page.getByRole('button',{name:'Zurück',exact:true}).click();
+    assert.equal(await score(),'1');
+    await first().getByRole('button',{name:'Addieren',exact:true}).click();
     assert.equal(await score(),'2');
     await first().getByPlaceholder('Wert').fill('1.9');
-    await first().getByRole('button',{name:'Wert addieren',exact:true}).click();
+    await first().getByRole('button',{name:'Addieren',exact:true}).click();
     assert.equal(await score(),'2');
     assert.match(await page.locator('#notice').innerText(),/ganze Zahl/);
     await first().getByPlaceholder('Wert').fill('9007199254740992');
-    await first().getByRole('button',{name:'Wert addieren',exact:true}).click();
+    await first().getByRole('button',{name:'Addieren',exact:true}).click();
     assert.equal(await score(),'2');
     await first().getByRole('textbox',{name:'Name',exact:true}).fill('<img src=x>');
     await page.getByRole('button',{name:'Hoch gewinnt',exact:true}).click();
@@ -91,10 +107,10 @@ const fixture = count => ({mode:'low', players:Array.from({length:count}, (_,i) 
             return ctx.measureText(el.value).width > el.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) + 1;
           }).length,
           overlap:[...document.querySelectorAll('.main')].filter(el => {
-            const score=el.querySelector('.score').getBoundingClientRect(),main=el.getBoundingClientRect(),button=el.querySelector('.round').getBoundingClientRect();
-            return score.top < main.top - 1 || score.bottom > main.bottom + 1 || (innerWidth >= 700 && score.bottom > button.top + 1);
+            const score=el.querySelector('.score').getBoundingClientRect(),main=el.getBoundingClientRect(),button=el.querySelector('.round').getBoundingClientRect(),amt=el.querySelector('.amt').getBoundingClientRect();
+            return score.top < main.top - 1 || score.bottom > main.bottom + 1 || score.bottom > amt.top + 1 || (innerWidth >= 700 && score.bottom > button.top + 1);
           }).length,
-          smallTargets:[...document.querySelectorAll('.round,.custom button')].filter(el => el.getBoundingClientRect().width < 44 || el.getBoundingClientRect().height < 44).length,
+          smallTargets:[...document.querySelectorAll('.round,.amt')].filter(el => el.getBoundingClientRect().width < 44 || el.getBoundingClientRect().height < 44).length,
           columns:getComputedStyle(document.querySelector('#app')).gridTemplateColumns,
         }));
         assert.ok(metrics.scrollWidth <= width,`Horizontal overflow ${width}×${height}, ${count} players`);
@@ -105,7 +121,7 @@ const fixture = count => ({mode:'low', players:Array.from({length:count}, (_,i) 
         // 11-inch tablets should show every player without page scrolling.
         if ([820,834,1180,1194,1280].includes(width)) assert.ok(metrics.scrollHeight <= height + 1,`Vertical overflow ${width}×${height}, ${count} players: ${metrics.scrollHeight}`);
         samples.push({count,...metrics});
-        if ([834,1194].includes(width) && [2,4,8].includes(count)) await page.screenshot({path:`test-results/${width}x${height}-${count}-players.png`,fullPage:true});
+        if (([834,1194].includes(width) && [2,4,8].includes(count)) || (width === 390 && count === 2)) await page.screenshot({path:`test-results/${width}x${height}-${count}-players.png`,fullPage:true});
         // The results must use the available screen, with a chart that resizes to its panel.
         const resultData = fixture(count);
         resultData.log = [Object.fromEntries(resultData.players.map(p => [p.id,0])),Object.fromEntries(resultData.players.map(p => [p.id,p.score]))];
@@ -142,7 +158,7 @@ const fixture = count => ({mode:'low', players:Array.from({length:count}, (_,i) 
     assert.deepEqual(errors,[]);
     require('node:fs').writeFileSync('test-results/layout.json',JSON.stringify(samples,null,2));
     // Resizing/rotating with results open must update the chart without reopening.
-    await page.locator('.card').last().getByRole('button',{name:'Plus 1',exact:true}).click();
+    await page.locator('.card').last().getByRole('button',{name:'Addieren',exact:true}).click();
     await page.getByRole('button',{name:'Neue Runde',exact:true}).click();
     for (const size of [{width:834,height:1194},{width:1194,height:834},{width:390,height:844}]) {
       await page.setViewportSize(size);
