@@ -45,6 +45,6 @@ Produktiv wird ausschließlich `index.html` benötigt. Weitere Prüfergebnisse u
 
 ## Mitwirkende
 
-[<img src="https://avatars.githubusercontent.com/u/267193182?s=64&v=4" width="32" height="32" alt="Codex-Profilbild">](https://github.com/codex)
+[<img src="https://avatars.githubusercontent.com/u/267193182?s=64&v=4" width="32" height="32" alt="Codex-Profilbild">](https://github.com/codex) [<img src="https://avatars.githubusercontent.com/u/200291788?s=64&v=4" width="32" height="32" alt="Gemini-Code-Assist-Profilbild">](https://github.com/gemini-code-assist)
 
-[Codex](https://github.com/codex) hat zu diesem Projekt beigetragen.
+[Codex](https://github.com/codex) und [Gemini Code Assist](https://github.com/gemini-code-assist) haben zu diesem Projekt beigetragen.
