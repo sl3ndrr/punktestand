@@ -764,7 +764,7 @@ document.addEventListener('change', e => {
 document.addEventListener('keydown', e => {
   if (e.key === 'Enter' && e.target.dataset.f === 'amt') {
     const p = S.players.find(x => x.id === e.target.closest('.card').dataset.id);
-    if (p) step(p, 1);
+    if (p?.amt.trim()) step(p, 1);
   }
 });
 

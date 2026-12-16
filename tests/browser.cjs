@@ -27,16 +27,21 @@ const fixture = count => ({mode:'low', players:Array.from({length:count}, (_,i) 
     assert.equal(await page.getByPlaceholder('Wert').first().getAttribute('pattern'),'[0-9]*');
     const first = () => page.locator('.card').first();
     const score = () => first().locator('.score').innerText();
+    const amount = () => first().getByPlaceholder('Wert');
+    await amount().press('Enter');
+    assert.equal(await score(),'0');
     await first().getByRole('button',{name:'Addieren',exact:true}).click();
     assert.equal(await score(),'1');
     await page.keyboard.press('Enter'); // Focus must survive the re-render.
     assert.equal(await score(),'2');
     await first().getByRole('button',{name:'Abziehen',exact:true}).click();
     assert.equal(await score(),'1');
-    await first().getByPlaceholder('Wert').fill('25');
-    await first().getByPlaceholder('Wert').press('Enter');
+    await amount().fill('25');
+    await amount().press('Enter');
     assert.equal(await score(),'26');
-    assert.equal(await first().getByPlaceholder('Wert').inputValue(),'');
+    assert.equal(await amount().inputValue(),'');
+    await page.keyboard.press('Enter');
+    assert.equal(await score(),'26');
     await first().getByPlaceholder('Wert').fill('10');
     await first().getByRole('button',{name:'Abziehen',exact:true}).click();
     assert.equal(await score(),'16');
